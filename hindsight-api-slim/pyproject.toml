@@ -127,7 +127,7 @@ local-ml = [
     # and .encode_document(), which only exist from 5.0 onwards. On 4.x those are
     # an AttributeError at first encode (recall/retain), not at startup.
     "sentence-transformers>=6.2.0", # 6.2 loads multimodal EmbeddingGemma 2 (knowledge banks)
-    "transformers>=5.22.1", # 5.22.1 knows EmbeddingGemma 2 (knowledge banks); >=5.5.0 also clears GHSA-fgcw-684q-jj6r (LightGlue RCE)
+    "transformers>=5.25.0", # 5.22.1 knows EmbeddingGemma 2 (knowledge banks); >=5.5.0 also clears GHSA-fgcw-684q-jj6r (LightGlue RCE)
     # transformers enforces its tokenizers range with a runtime check, but has
     # shipped metadata declaring a wider range than it actually enforces. Keep
     # this cap in step with the transformers floor: without it an in-place upgrade
@@ -163,7 +163,7 @@ local-llm = [
 local-onnx = [
     # In-process ONNX Runtime embeddings without an Ollama/TEI sidecar
     "onnxruntime>=1.17.0",
-    "transformers>=5.22.1", # 5.5.0 clears GHSA-fgcw-684q-jj6r (LightGlue RCE); 5.22.1 matches local-ml
+    "transformers>=5.25.0", # 5.5.0 clears GHSA-fgcw-684q-jj6r (LightGlue RCE); 5.22.1 matches local-ml
     "tokenizers>=0.23.1,<0.24.0", # See issue #2055 (transformers caps tokenizers below its next minor)
     "huggingface-hub>=0.20.0",
     "numpy>=1.26.0",
